@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clean Link - Gestion Intelligente des Déchets</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary: #2ecc71;
+      --primary-dark: #27ae60;
+      --secondary: #3498db;
+      --dark: #2c3e50;
+      --light: #ecf0f1;
+      --danger: #e74c3c;
+      --warning: #f39c12;
+      --purple: #9b59b6;
+      --gray-100: #f8f9fa;
+      --gray-200: #e9ecef;
+      --gray-300: #dee2e6;
+      --gray-800: #343a40;
+      --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      --gradient-dark: linear-gradient(135deg, var(--dark) 0%, #1a2530 100%);
+      --shadow-light: 0 10px 30px rgba(0,0,0,0.08);
+      --shadow-medium: 0 15px 35px rgba(0,0,0,0.12);
+      --shadow-heavy: 0 20px 50px rgba(0,0,0,0.15);
+    }
+    
+    * {
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--gray-100);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    
+    /* Navigation améliorée */
+    .navbar {
+      background: var(--gradient-primary);
+      box-shadow: var(--shadow-light);
+      padding: 12px 0;
+      backdrop-filter: blur(10px);
+    }
+    
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.7rem;
+      letter-spacing: -0.5px;
+    }
+    
+    .nav-link {
+      font-weight: 500;
+      position: relative;
+      margin: 0 8px;
+      padding: 8px 16px !important;
+      border-radius: 50px;
+      transition: all 0.3s;
+    }
+    
+    .nav-link:hover, .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+    
+    /* Hero section redessinée */
+    .hero-section {
+      background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(52, 152, 219, 0.1) 100%), 
+                  radial-gradient(circle at 20% 80%, rgba(46, 204, 113, 0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(52, 152, 219, 0.15) 0%, transparent 50%);
+      padding: 120px 0 180px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(46, 204, 113, 0.05) 0%, transparent 70%);
+      transform: rotate(15deg);
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .display-4 {
+      font-weight: 800;
+      line-height: 1.2;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--dark);
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+    
+    .hero-buttons .btn {
+      border-radius: 50px;
+      padding: 14px 32px;
+      font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .hero-image-container {
+      position: relative;
+      perspective: 1000px;
+    }
+    
+    .hero-image {
+      border-radius: 20px;
+      transform: rotateY(-10deg) rotateX(5deg);
+      box-shadow: var(--shadow-heavy);
+      transition: transform 0.5s;
+    }
+    
+    .hero-image:hover {
+      transform: rotateY(0) rotateX(0);
+    }
+    
+    /* Cards redessinées */
+    .feature-card {
+      transition: transform 0.4s, box-shadow 0.4s;
+      border-radius: 20px;
+      overflow: hidden;
+      border: none;
+      box-shadow: var(--shadow-light);
+      height: 100%;
+      background: white;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--gradient-primary);
+      z-index: 2;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-15px);
+      box-shadow: var(--shadow-heavy);
+    }
+    
+    .card-icon {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      font-size: 2.5rem;
+      background: var(--gradient-primary);
+      color: white;
+      box-shadow: var(--shadow-light);
+    }
+    
+    /* Stats container amélioré */
+    .stats-container {
+      background: var(--gradient-primary);
+      border-radius: 25px;
+      color: white;
+      padding: 60px 40px;
+      margin: 80px 0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-medium);
+    }
+    
+    .stats-container::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(15deg);
+    }
+    
+    .stat-item {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .stat-item h2 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Boutons améliorés */
+    .btn-primary {
+      background: var(--gradient-primary);
+      border: none;
+      border-radius: 50px;
+      padding: 14px 32px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(46, 204, 113, 0.3);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(46, 204, 113, 0.4);
+    }
+    
+    .btn-outline-primary {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      border-radius: 50px;
+      padding: 12px 30px;
+      font-weight: 600;
+      transition: all 0.3s;
+      background: transparent;
+    }
+    
+    .btn-outline-primary:hover {
+      background-color: var(--primary);
+      color: white;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(46, 204, 113, 0.3);
+    }
+    
+    /* Notification badge */
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: var(--danger);
+      color: white;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Barre de progression améliorée */
+    .trash-status {
+      width: 100%;
+      height: 24px;
+      background-color: var(--gray-200);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 20px 0;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    
+    .trash-progress {
+      height: 100%;
+      border-radius: 12px;
+      transition: width 1s ease-in-out;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .trash-progress::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background-image: linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.2) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
+        transparent 75%,
+        transparent
+      );
+      z-index: 1;
+      background-size: 25px 25px;
+      animation: move 1.5s linear infinite;
+      overflow: hidden;
+    }
+    
+    @keyframes move {
+      0% {
+        background-position: 0 0;
+      }
+      100% {
+        background-position: 25px 25px;
+      }
+    }
+    
+    .progress-low { background: linear-gradient(to right, var(--primary), #4cd964); }
+    .progress-medium { background: linear-gradient(to right, var(--warning), #f1c40f); }
+    .progress-high { background: linear-gradient(to right, var(--danger), #e74c3c); }
+    
+    /* Animation de collecte */
+    .collect-animation {
+      animation: collect 1s ease-in-out;
+    }
+    
+    @keyframes collect {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Modal amélioré */
+    .modal-content {
+      border-radius: 25px;
+      overflow: hidden;
+      border: none;
+      box-shadow: var(--shadow-heavy);
+    }
+    
+    .modal-header {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 20px 30px;
+    }
+    
+    /* Footer amélioré */
+    .footer {
+      background: var(--gradient-dark);
+      color: white;
+      margin-top: auto;
+      padding: 80px 0 40px;
+      position: relative;
+    }
+    
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--gradient-primary);
+    }
+    
+    .footer h5 {
+      font-weight: 700;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .footer h5::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 50px;
+      height: 3px;
+      background-color: var(--primary);
+    }
+    
+    .footer-links li {
+      margin-bottom: 15px;
+      transition: all 0.3s;
+    }
+    
+    .footer-links a {
+      color: var(--gray-300);
+      text-decoration: none;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+    }
+    
+    .footer-links a i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary);
+      padding-left: 10px;
+    }
+    
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      margin-right: 15px;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .social-icons a:hover {
+      background-color: var(--primary);
+      transform: translateY(-5px) rotate(10deg);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    /* Nouveaux styles pour les fonctionnalités avancées */
+    .dashboard-card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-light);
+      transition: all 0.3s;
+      height: 100%;
+      background: white;
+      border: none;
+    }
+    
+    .dashboard-card:hover {
+      box-shadow: var(--shadow-medium);
+      transform: translateY(-10px);
+    }
+    
+    .dashboard-card-header {
+      padding: 25px;
+      border-bottom: 1px solid var(--gray-200);
+      background-color: white;
+    }
+    
+    .dashboard-card-body {
+      padding: 25px;
+      background-color: white;
+    }
+    
+    .badge-online {
+      background-color: var(--primary);
+    }
+    
+    .badge-offline {
+      background-color: var(--gray-300);
+    }
+    
+    .notification-item {
+      border-left: 4px solid var(--primary);
+      padding: 20px;
+      margin-bottom: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .notification-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+      transform: translateX(-100%);
+    }
+    
+    .notification-item:hover::before {
+      transform: translateX(100%);
+      transition: transform 0.6s;
+    }
+    
+    .notification-item:hover {
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transform: translateX(5px);
+    }
+    
+    .notification-warning {
+      border-left-color: var(--warning);
+    }
+    
+    .notification-danger {
+      border-left-color: var(--danger);
+    }
+    
+    .notification-info {
+      border-left-color: var(--secondary);
+    }
+    
+    .ecochart-container {
+      background-color: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .nav-pills .nav-link.active {
+      background: var(--gradient-primary);
+      border-radius: 50px;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .nav-pills .nav-link {
+      color: var(--dark);
+      font-weight: 500;
+      border-radius: 50px;
+      padding: 10px 25px;
+      margin: 0 8px;
+      transition: all 0.3s;
+    }
+    
+    .nav-pills .nav-link:hover {
+      background-color: rgba(46, 204, 113, 0.1);
+    }
+    
+    /* Dark mode toggle */
+    .dark-mode-toggle {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-heavy);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1.5rem;
+    }
+    
+    .dark-mode-toggle:hover {
+      transform: rotate(30deg) scale(1.1);
+    }
+    
+    /* Dark mode styles */
+    body.dark-mode {
+      background-color: #1a1a1a;
+      color: #f0f0f0;
+    }
+    
+    body.dark-mode .card,
+    body.dark-mode .modal-content,
+    body.dark-mode .form-control,
+    body.dark-mode .form-select,
+    body.dark-mode .ecochart-container {
+      background-color: #2d2d2d;
+      color: #f0f0f0;
+      border-color: #444;
+    }
+    
+    body.dark-mode .card {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    
+    body.dark-mode .text-muted {
+      color: #aaa !important;
+    }
+    
+    body.dark-mode .trash-status {
+      background-color: #444;
+    }
+    
+    body.dark-mode .footer {
+      background: var(--gradient-dark);
+    }
+    
+    body.dark-mode .hero-section {
+      background: linear-gradient(135deg, rgba(46, 204, 113, 0.05) 0%, rgba(52, 152, 219, 0.05) 100%), 
+                  radial-gradient(circle at 20% 80%, rgba(46, 204, 113, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(52, 152, 219, 0.08) 0%, transparent 50%);
+    }
+    
+    /* Animations d'entrée */
+    .fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .slide-in-left {
+      animation: slideInLeft 1s ease-in-out;
+    }
+    
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    .slide-in-right {
+      animation: slideInRight 1s ease-in-out;
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    /* Section avec effet parallax */
+    .parallax-section {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800"><rect width="1200" height="800" fill="%232c3e50"/><circle cx="200" cy="150" r="80" fill="%232ecc71" opacity="0.1"/><circle cx="1000" cy="300" r="120" fill="%233498db" opacity="0.1"/><circle cx="800" cy="600" r="100" fill="%239b59b6" opacity="0.1"/><circle cx="300" cy="650" r="90" fill="%23e74c3c" opacity="0.1"/></svg>');
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      padding: 100px 0;
+      color: white;
+      text-align: center;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 80px 0 120px 0;
+        text-align: center;
+      }
+      
+      .display-4 {
+        font-size: 2.5rem;
+      }
+      
+      .stats-container {
+        padding: 40px 20px;
+      }
+      
+      .stat-item h2 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-image {
+        transform: none;
+        margin-top: 40px;
+      }
+    }
+    
+    /* Effet de particules */
+    .particles-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      animation: float 15s infinite linear;
+    }
+    
+    @keyframes float {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-1000px) translateX(500px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <i class="fas fa-recycle me-2"></i>
+        <span class="fw-bold">Clean Link</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i> Accueil</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="fas fa-concierge-bell me-1"></i> Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="fas fa-info-circle me-1"></i> À propos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="fas fa-phone me-1"></i> Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="fas fa-map-marker-alt me-1"></i> Carte</a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <div class="position-relative me-4">
+            <i class="fas fa-bell text-white fs-5" id="notificationIcon"></i>
+            <span class="notification-badge">3</span>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+              <div class="rounded-circle bg-white d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
+                <i class="fas fa-user text-primary"></i>
+              </div>
+              <span>Mon compte</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profil</a></li>
+              <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Paramètres</a></li>
+              <li><a class="dropdown-item" href="#"><i class="fas fa-chart-line me-2"></i>Statistiques</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Déconnexion</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="particles-container" id="particles"></div>
+    <div class="container hero-content">
+      <div class="row align-items-center">
+        <div class="col-lg-6 slide-in-left">
+          <h1 class="display-4 fw-bold">Gérez vos déchets de manière <span class="d-block">intelligente</span></h1>
+          <p class="hero-subtitle">Signalez quand votre poubelle est pleine, planifiez des collectes et suivez votre impact écologique en temps réel avec notre plateforme avancée.</p>
+          <div class="d-flex flex-wrap gap-3 hero-buttons">
+            <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#scheduleModal">
+              <i class="fas fa-trash-alt me-2"></i>Signaler ma poubelle
+            </button>
+            <button class="btn btn-outline-dark btn-lg" id="viewCollections">
+              <i class="fas fa-calendar me-2"></i>Voir mes collectes
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-6 slide-in-right">
+          <div class="hero-image-container">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><style>.st0{fill:%232ecc71;}.st1{fill:%2327ae60;}.st2{fill:%23FFFFFF;}</style><path class='st0' d='M280,220h-160c-8.84,0-16-7.16-16-16V80c0-8.84,7.16-16,16-16h160c8.84,0,16,7.16,16,16v124 C296,212.84,288.84,220,280,220z'/><path class='st1' d='M280,64h-160c-8.84,0-16,7.16-16,16v12h192V80C296,71.16,288.84,64,280,64z'/><rect x='160' y='100' class='st2' width='80' height='80'/><path class='st2' d='M140,260h120c5.52,0,10-4.48,10-10v-30H130v30C130,255.52,134.48,260,140,260z'/></svg>" alt="Poubelle intelligente" class="hero-image img-fluid">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5 fade-in">
+        <h2 class="fw-bold">Comment ça marche</h2>
+        <p class="text-muted">Une solution simple et efficace pour la gestion de vos déchets</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 fade-in" style="animation-delay: 0.1s;">
+          <div class="card feature-card h-100">
+            <div class="card-body text-center p-4">
+              <div class="card-icon">
+                <i class="fas fa-bell"></i>
+              </div>
+              <h4 class="card-title">Notification intelligente</h4>
+              <p class="card-text">Recevez des alertes lorsque votre poubelle est presque pleine et planifiez une collecte.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in" style="animation-delay: 0.2s;">
+          <div class="card feature-card h-100">
+            <div class="card-body text-center p-4">
+              <div class="card-icon">
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+              <h4 class="card-title">Planification facile</h4>
+              <p class="card-text">Planifiez des collectes régulières ou ponctuelles en quelques clics seulement.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in" style="animation-delay: 0.3s;">
+          <div class="card feature-card h-100">
+            <div class="card-body text-center p-4">
+              <div class="card-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <h4 class="card-title">Suivi écologique</h4>
+              <p class="card-text">Visualisez votre impact environnemental et vos progrès dans la réduction des déchets.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="stats-container">
+        <div class="row text-center">
+          <div class="col-md-3 col-6 mb-3 stat-item">
+            <h2 class="fw-bold" id="users-count">2500</h2>
+            <p>Utilisateurs satisfaits</p>
+          </div>
+          <div class="col-md-3 col-6 mb-3 stat-item">
+            <h2 class="fw-bold" id="collects-count">9850</h2>
+            <p>Collectes effectuées</p>
+          </div>
+          <div class="col-md-3 col-6 mb-3 stat-item">
+            <h2 class="fw-bold" id="recycled-count">120</h2>
+            <p>Tonnes recyclées</p>
+          </div>
+          <div class="col-md-3 col-6 mb-3 stat-item">
+            <h2 class="fw-bold" id="cities-count">15</h2>
+            <p>Villes partenaires</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Section -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">Tableau de bord intelligent</h2>
+      
+      <div class="row mb-4">
+        <div class="col-md-8">
+          <ul class="nav nav-pills mb-3" id="dashboardTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="status-tab" data-bs-toggle="pill" data-bs-target="#status" type="button" role="tab">État des poubelles</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="notifications-tab" data-bs-toggle="pill" data-bs-target="#notifications" type="button" role="tab">Notifications</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="eco-tab" data-bs-toggle="pill" data-bs-target="#eco" type="button" role="tab">Impact écologique</button>
+            </li>
+          </ul>
+        </div>
+        <div class="col-md-4 text-end">
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline-primary" id="refresh-dashboard">
+              <i class="fas fa-sync-alt me-2"></i>Actualiser
+            </button>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#scheduleModal">
+              <i class="fas fa-plus me-2"></i>Nouvelle collecte
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="dashboardTabsContent">
+        <!-- Status Tab -->
+        <div class="tab-pane fade show active" id="status" role="tabpanel">
+          <div class="row">
+            <div class="col-lg-8 mb-4">
+              <div class="card dashboard-card">
+                <div class="dashboard-card-header">
+                  <h4 class="card-title mb-0">État de vos poubelles</h4>
+                </div>
+                <div class="dashboard-card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5>Poubelle principale</h5>
+                    <span class="badge bg-success">Connectée</span>
+                  </div>
+                  <div class="trash-status">
+                    <div class="trash-progress progress-medium" style="width: 75%"></div>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <small class="text-muted">Capacité: 75%</small>
+                    <small class="text-muted">Dernière mise à jour: il y a 2 heures</small>
+                  </div>
+                  
+                  <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
+                    <h5>Poubelle de recyclage</h5>
+                    <span class="badge bg-success">Connectée</span>
+                  </div>
+                  <div class="trash-status">
+                    <div class="trash-progress progress-low" style="width: 40%"></div>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <small class="text-muted">Capacité: 40%</small>
+                    <small class="text-muted">Dernière mise à jour: aujourd'hui à 09:45</small>
+                  </div>
+                  
+                  <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
+                    <h5>Poubelle verre</h5>
+                    <span class="badge bg-danger">Hors ligne</span>
+                  </div>
+                  <div class="trash-status">
+                    <div class="trash-progress progress-high" style="width: 90%"></div>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <small class="text-muted">Capacité: 90% (estimation)</small>
+                    <small class="text-muted">Dernière mise à jour: hier à 14:30</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4">
+              <div class="card dashboard-card">
+                <div class="dashboard-card-header">
+                  <h4 class="card-title mb-0">Actions rapides</h4>
+                </div>
+                <div class="dashboard-card-body">
+                  <button class="btn btn-primary w-100 mb-3">
+                    <i class="fas fa-trash me-2"></i>Signaler un problème
+                  </button>
+                  <button class="btn btn-outline-primary w-100 mb-3">
+                    <i class="fas fa-history me-2"></i>Historique des collectes
+                  </button>
+                  <button class="btn btn-outline-primary w-100 mb-3">
+                    <i class="fas fa-map-marked-alt me-2"></i>Voir sur la carte
+                  </button>
+                  <button class="btn btn-outline-primary w-100">
+                    <i class="fas fa-cog me-2"></i>Paramètres des capteurs
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Notifications Tab -->
+        <div class="tab-pane fade" id="notifications" role="tabpanel">
+          <div class="card dashboard-card">
+            <div class="dashboard-card-header d-flex justify-content-between align-items-center">
+              <h4 class="card-title mb-0">Notifications récentes</h4>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-check me-1"></i> Tout marquer comme lu
+              </button>
+            </div>
+            <div class="dashboard-card-body">
+              <div class="notification-item notification-warning">
+                <div class="d-flex justify-content-between">
+                  <h5>Poubelle principale presque pleine</h5>
+                  <small class="text-muted">Il y a 2 heures</small>
+                </div>
+                <p class="mb-0">Votre poubelle principale atteint 75% de sa capacité. Pensez à planifier une collecte.</p>
+              </div>
+              
+              <div class="notification-item notification-info">
+                <div class="d-flex justify-content-between">
+                  <h5>Collecte confirmée</h5>
+                  <small class="text-muted">Hier, 16:45</small>
+                </div>
+                <p class="mb-0">Votre collecte de verre est confirmée pour vendredi 16 juin entre 09:00 et 11:00.</p>
+              </div>
+              
+              <div class="notification-item notification-danger">
+                <div class="d-flex justify-content-between">
+                  <h5>Poubelle verre hors ligne</h5>
+                  <small class="text-muted">Hier, 14:30</small>
+                </div>
+                <p class="mb-0">Le capteur de votre poubelle de verre ne transmet plus de données. Veuillez vérifier la connexion.</p>
+              </div>
+              
+              <div class="notification-item">
+                <div class="d-flex justify-content-between">
+                  <h5>Rapport mensuel disponible</h5>
+                  <small class="text-muted">5 juin 2023</small>
+                </div>
+                <p class="mb-0">Votre rapport d'impact écologique pour mai 2023 est maintenant disponible.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Eco Impact Tab -->
+        <div class="tab-pane fade" id="eco" role="tabpanel">
+          <div class="row">
+            <div class="col-md-8 mb-4">
+              <div class="ecochart-container">
+                <h4 class="mb-4">Votre impact écologique ce mois-ci</h4>
+                <canvas id="ecoImpactChart" height="250"></canvas>
+              </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+              <div class="card dashboard-card h-100">
+                <div class="dashboard-card-header">
+                  <h4 class="card-title mb-0">Statistiques environnementales</h4>
+                </div>
+                <div class="dashboard-card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span>Déchets recyclés</span>
+                    <span class="fw-bold text-success">42 kg</span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span>Émissions CO₂ évitées</span>
+                    <span class="fw-bold text-success">73 kg</span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span>Économie d'eau</span>
+                    <span class="fw-bold text-success">12 m³</span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span>Énergie économisée</span>
+                    <span class="fw-bold text-success">185 kWh</span>
+                  </div>
+                  <hr>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">Score écologique</span>
+                    <span class="badge bg-success fs-6">82/100</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parallax Section -->
+  <section class="parallax-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <h2 class="display-5 fw-bold mb-4">Rejoignez la révolution verte</h2>
+          <p class="lead mb-5">Avec Clean Link, contribuez activement à la préservation de notre planète tout en simplifiant votre gestion des déchets au quotidien.</p>
+          <button class="btn btn-primary btn-lg">
+            <i class="fas fa-leaf me-2"></i>Commencer maintenant
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Collections -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <h2 class="text-center mb-4">Collectes à venir</h2>
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="card feature-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="card-title mb-0">Collecte générale</h4>
+                <span class="badge bg-info">Programmée</span>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-calendar-day text-primary me-2"></i>
+                <span>Jeudi 15 Juin 2023</span>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-clock text-primary me-2"></i>
+                <span>08:00 - 12:00</span>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                <span>12 Rue de l'École, Paris</span>
+              </div>
+              <p class="card-text">Collecte des ordures ménagères et des déchets recyclables.</p>
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm">
+                  <i class="fas fa-edit me-1"></i> Modifier
+                </button>
+                <button class="btn btn-outline-danger btn-sm">
+                  <i class="fas fa-times me-1"></i> Annuler
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="card feature-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="card-title mb-0">Collecte verre</h4>
+                <span class="badge bg-info">Programmée</span>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-calendar-day text-primary me-2"></i>
+                <span>Vendredi 16 Juin 2023</span>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-clock text-primary me-2"></i>
+                <span>09:00 - 11:00</span>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                <span>12 Rue de l'École, Paris</span>
+              </div>
+              <p class="card-text">Collecte spécifique pour les déchets en verre.</p>
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm">
+                  <i class="fas fa-edit me-1"></i> Modifier
+                </button>
+                <button class="btn btn-outline-danger btn-sm">
+                  <i class="fas fa-times me-1"></i> Annuler
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-3">
+        <a href="#" class="btn btn-outline-primary">
+          <i class="fas fa-history me-2"></i>Voir l'historique complet
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <h5 class="fw-bold">Clean Link</h5>
+          <p>Une solution innovante pour la gestion intelligente des déchets et la planification des collectes.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-4">
+          <h5 class="fw-bold">Liens rapides</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Accueil</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Services</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>À propos</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-4">
+          <h5 class="fw-bold">Services</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Collectes</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Abonnements</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Statistiques</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Support</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4 mb-4">
+          <h5 class="fw-bold">Newsletter</h5>
+          <p>Abonnez-vous pour recevoir nos actualités et conseils écologiques.</p>
+          <div class="input-group mb-2">
+            <input type="email" class="form-control" placeholder="Votre email">
+            <button class="btn btn-success">S'abonner</button>
+          </div>
+          <small class="text-muted">En vous abonnant, vous acceptez notre politique de confidentialité.</small>
+        </div>
+      </div>
+      <hr class="my-4 bg-light">
+      <div class="text-center">
+        <p class="mb-0">© 2023 Clean Link. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dark Mode Toggle -->
+  <div class="dark-mode-toggle" id="darkModeToggle">
+    <i class="fas fa-moon"></i>
+  </div>
+
+  <!-- Schedule Modal -->
+  <div class="modal fade" id="scheduleModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Planifier une collecte</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="scheduleForm">
+            <div class="mb-3">
+              <label for="collectionType" class="form-label">Type de collecte</label>
+              <select class="form-select" id="collectionType">
+                <option selected>Ordures ménagères</option>
+                <option>Recyclage</option>
+                <option>Verre</option>
+                <option>Déchets verts</option>
+                <option>Encombrants</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="collectionDate" class="form-label">Date</label>
+              <input type="date" class="form-control" id="collectionDate">
+            </div>
+            <div class="mb-3">
+              <label for="collectionTime" class="form-label">Créneau horaire</label>
+              <select class="form-select" id="collectionTime">
+                <option>08:00 - 10:00</option>
+                <option>10:00 - 12:00</option>
+                <option>14:00 - 16:00</option>
+                <option>16:00 - 18:00</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="collectionAddress" class="form-label">Adresse de collecte</label>
+              <textarea class="form-control" id="collectionAddress" rows="2">12 Rue de l'École, Paris</textarea>
+            </div>
+            <div class="mb-3">
+              <label for="specialInstructions" class="form-label">Instructions spéciales</label>
+              <textarea class="form-control" id="specialInstructions" rows="3" placeholder="Informations supplémentaires pour l'équipe de collecte..."></textarea>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="recurringCollection">
+              <label class="form-check-label" for="recurringCollection">
+                Collecte récurrente (hebdomadaire)
+              </label>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="button" class="btn btn-success" id="confirmSchedule">Confirmer la collecte</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Panel -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="notificationPanel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Notifications</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="notification-item notification-warning">
+        <div class="d-flex justify-content-between">
+          <h5>Poubelle principale presque pleine</h5>
+          <small class="text-muted">Il y a 2 heures</small>
+        </div>
+        <p class="mb-0">Votre poubelle principale atteint 75% de sa capacité. Pensez à planifier une collecte.</p>
+      </div>
+      
+      <div class="notification-item notification-info">
+        <div class="d-flex justify-content-between">
+          <h5>Collecte confirmée</h5>
+          <small class="text-muted">Hier, 16:45</small>
+        </div>
+        <p class="mb-0">Votre collecte de verre est confirmée pour vendredi 16 juin entre 09:00 et 11:00.</p>
+      </div>
+      
+      <div class="notification-item notification-danger">
+        <div class="d-flex justify-content-between">
+          <h5>Poubelle verre hors ligne</h5>
+          <small class="text-muted">Hier, 14:30</small>
+        </div>
+        <p class="mb-0">Le capteur de votre poubelle de verre ne transmet plus de données. Veuillez vérifier la connexion.</p>
+      </div>
+      
+      <div class="text-center mt-3">
+        <a href="#" class="btn btn-outline-primary btn-sm">Voir toutes les notifications</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Animation for counter statistics
+    function animateCounter(elementId, finalValue, duration) {
+      let startTime = null;
+      const element = document.getElementById(elementId);
+      const initialValue = 0;
+      
+      function updateCounter(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const currentValue = Math.floor(progress * (finalValue - initialValue) + initialValue);
+        element.textContent = currentValue.toLocaleString();
+        
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        } else {
+          element.textContent = finalValue.toLocaleString();
+        }
+      }
+      
+      requestAnimationFrame(updateCounter);
+    }
+    
+    // Create particles effect
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random size between 2 and 6px
+        const size = Math.random() * 4 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // Random position
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        
+        // Random animation duration
+        const duration = Math.random() * 20 + 10;
+        particle.style.animationDuration = `${duration}s`;
+        
+        // Random delay
+        const delay = Math.random() * 5;
+        particle.style.animationDelay = `${delay}s`;
+        
+        container.appendChild(particle);
+      }
+    }
+    
+    // Initialize animations when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      // Create particles
+      createParticles();
+      
+      // Animate statistics counters
+      animateCounter('users-count', 12500, 2000);
+      animateCounter('collects-count', 49850, 2000);
+      animateCounter('recycled-count', 3120, 2000);
+      animateCounter('cities-count', 42, 2000);
+      
+      // Refresh status button functionality
+      document.getElementById('refresh-dashboard').addEventListener('click', function() {
+        this.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span> Actualisation...';
+        this.disabled = true;
+        
+        // Simulate API call
+        setTimeout(() => {
+          this.innerHTML = '<i class="fas fa-sync-alt me-2"></i> Actualiser';
+          this.disabled = false;
+          
+          // Add animation to trash progress bars
+          const progressBars = document.querySelectorAll('.trash-progress');
+          progressBars.forEach(bar => {
+            bar.classList.add('collect-animation');
+            setTimeout(() => {
+              bar.classList.remove('collect-animation');
+            }, 1000);
+          });
+          
+          // Show success notification
+          showNotification('Tableau de bord actualisé avec succès!', 'success');
+        }, 1500);
+      });
+      
+      // Schedule collection form submission
+      document.getElementById('confirmSchedule').addEventListener('click', function() {
+        const modal = bootstrap.Modal.getInstance(document.getElementById('scheduleModal'));
+        modal.hide();
+        
+        // Show success notification
+        showNotification('Collecte planifiée avec succès!', 'success');
+      });
+      
+      // Notification icon click
+      document.getElementById('notificationIcon').addEventListener('click', function() {
+        const notificationPanel = new bootstrap.Offcanvas(document.getElementById('notificationPanel'));
+        notificationPanel.show();
+      });
+      
+      // Dark mode toggle
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      darkModeToggle.addEventListener('click', function() {
+        document.body.classList.toggle('dark-mode');
+        
+        if (document.body.classList.contains('dark-mode')) {
+          darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+          darkModeToggle.style.background = 'linear-gradient(135deg, #f39c12, #e67e22)';
+        } else {
+          darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+          darkModeToggle.style.background = 'var(--gradient-primary)';
+        }
+      });
+      
+      // Initialize eco impact chart
+      initEcoChart();
+      
+      // Set minimum date for collection scheduling to today
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('collectionDate').setAttribute('min', today);
+      
+      // Add scroll animations
+      window.addEventListener('scroll', function() {
+        const elements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right');
+        
+        elements.forEach(element => {
+          const elementTop = element.getBoundingClientRect().top;
+          const elementVisible = 150;
+          
+          if (elementTop < window.innerHeight - elementVisible) {
+            element.classList.add('active');
+          }
+        });
+      });
+      
+      // Trigger initial scroll check
+      window.dispatchEvent(new Event('scroll'));
+    });
+    
+    // Initialize eco impact chart
+    function initEcoChart() {
+      const ctx = document.getElementById('ecoImpactChart').getContext('2d');
+      const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Semaine 1', 'Semaine 2', 'Semaine 3', 'Semaine 4'],
+          datasets: [
+            {
+              label: 'Déchets recyclés (kg)',
+              data: [8, 12, 10, 12],
+              backgroundColor: 'rgba(46, 204, 113, 0.7)',
+              borderColor: 'rgba(46, 204, 113, 1)',
+              borderWidth: 1
+            },
+            {
+              label: 'Déchets non recyclés (kg)',
+              data: [15, 12, 14, 10],
+              backgroundColor: 'rgba(231, 76, 60, 0.7)',
+              borderColor: 'rgba(231, 76, 60, 1)',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: 'Kilogrammes'
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            title: {
+              display: true,
+              text: 'Évolution de vos déchets par semaine'
+            }
+          }
+        }
+      });
+    }
+    
+    // Notification function
+    function showNotification(message, type) {
+      // Create notification element
+      const notification = document.createElement('div');
+      notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+      notification.style.top = '20px';
+      notification.style.right = '20px';
+      notification.style.zIndex = '1050';
+      notification.style.minWidth = '300px';
+      notification.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+      
+      // Add to page
+      document.body.appendChild(notification);
+      
+      // Auto remove after 5 seconds
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.remove();
+        }
+      }, 5000);
+    }
+    
+    // Simulate real-time updates for trash status
+    setInterval(() => {
+      const progressBars = document.querySelectorAll('.trash-progress');
+      progressBars.forEach(bar => {
+        const currentWidth = parseInt(bar.style.width);
+        const newWidth = Math.min(currentWidth + (Math.random() * 2), 100);
+        bar.style.width = `${newWidth}%`;
+        
+        // Update progress class based on percentage
+        if (newWidth < 50) {
+          bar.className = 'trash-progress progress-low';
+        } else if (newWidth < 80) {
+          bar.className = 'trash-progress progress-medium';
+        } else {
+          bar.className = 'trash-progress progress-high';
+        }
+        
+        // Update last updated time occasionally
+        if (Math.random() > 0.8) {
+          const timeElements = document.querySelectorAll('.text-muted');
+          if (timeElements.length > 0) {
+            timeElements[0].textContent = `Dernière mise à jour: il y a ${Math.floor(Math.random() * 5) + 1} heures`;
+          }
+        }
+      });
+    }, 60000); // Update every minute
+  </script>
+</body>
+</html>
